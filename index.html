@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16866a">
+    <title>My Schedule</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>My Schedule</h1>
+        <p>毎日の予定を、スマホひとつで。</p>
+    </div>
+</header>
+
+<main id="app">
+
+    <section id="calendarPage" class="page active">
+
+        <div class="month-header">
+            <button id="prevMonth">‹</button>
+            <h2 id="monthTitle"></h2>
+            <button id="nextMonth">›</button>
+        </div>
+
+        <div class="weekdays">
+            <span>日</span><span>月</span><span>火</span>
+            <span>水</span><span>木</span><span>金</span><span>土</span>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <div class="legend">
+            <span><i class="dot work"></i>アルバイト</span>
+            <span><i class="dot private"></i>プライベート</span>
+            <span><i class="dot school"></i>学校</span>
+        </div>
+
+        <div class="section-title">
+            <h3 id="selectedDateTitle">今日の予定</h3>
+        </div>
+
+        <div id="dailyPreview" class="daily-preview">
+            予定はありません
+        </div>
+
+        <button id="addEventButton" class="primary-button">
+            ＋ 予定を追加
+        </button>
+
+    </section>
+
+    <section id="shiftListPage" class="page">
+        <h2>シフト一覧</h2>
+        <p class="description">月ごとの勤務状況を確認できます。</p>
+
+        <div class="summary-card">
+            <div>
+                <span>勤務日数</span>
+                <strong id="workDays">0日</strong>
+            </div>
+            <div>
+                <span>合計勤務時間</span>
+                <strong id="workHours">0時間</strong>
+            </div>
+        </div>
+
+        <div id="shiftList"></div>
+    </section>
+
+    <section id="shiftInputPage" class="page">
+        <h2>シフト入力</h2>
+        <p class="description">勤務予定をまとめて登録できます。</p>
+
+<div class="card">
+    <h3>シフト表を画像から読み取る</h3>
+
+    <label>シフト表の画像</label>
+    <input type="file" id="shiftImage" accept="image/*" multiple>
+
+    <button id="readShiftImage" class="primary-button">
+        画像を読み取る
+    </button>
+
+    <div id="ocrStatus"></div>
+    <div id="ocrResult"></div>
+</div>
+        <div class="card">
+            <label>勤務日</label>
+            <input type="date" id="shiftDate">
+
+            <label>出勤時間</label>
+            <input type="time" id="shiftStart">
+
+            <label>退勤時間</label>
+            <input type="time" id="shiftEnd">
+
+            <label>ポジション</label>
+            <input type="text" id="shiftPosition" placeholder="例：センター、焼鉄">
+
+            <button id="addShiftButton" class="primary-button">
+                入力リストに追加
+            </button>
+        </div>
+
+        <h3>入力予定</h3>
+        <div id="shiftDraftList"></div>
+
+        <button id="registerShiftsButton" class="primary-button">
+            カレンダーに一括登録
+        </button>
+
+        
+    </section>
+
+    <section id="settingsPage" class="page">
+        <h2>設定</h2>
+
+        <div class="card">
+            <h3>カテゴリ</h3>
+            <div class="category-row">
+                <span class="category-color work"></span>
+                アルバイト
+            </div>
+            <div class="category-row">
+                <span class="category-color private"></span>
+                プライベート
+            </div>
+            <div class="category-row">
+                <span class="category-color school"></span>
+                学校
+            </div>
+            <p class="description">
+                カテゴリの追加・色変更機能は今後実装予定。
+            </p>
+        </div>
+    </section>
+
+    <section id="dayPage" class="page">
+        <div class="day-header">
+            <button id="backToCalendar">‹ カレンダー</button>
+            <h2 id="dayTitle"></h2>
+        </div>
+
+        <div id="daySchedule"></div>
+
+        <button id="addDayEvent" class="primary-button">
+            ＋ この日に予定を追加
+        </button>
+    </section>
+
+</main>
+
+<nav class="bottom-nav">
+    <button class="nav-button active" data-page="calendarPage">
+        <span>▦</span>カレンダー
+    </button>
+    <button class="nav-button" data-page="shiftListPage">
+        <span>≡</span>シフト一覧
+    </button>
+    <button class="nav-button" data-page="shiftInputPage">
+        <span>＋</span>シフト入力
+    </button>
+    <button class="nav-button" data-page="settingsPage">
+        <span>⚙</span>設定
+    </button>
+</nav>
+
+<script src="ocr/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

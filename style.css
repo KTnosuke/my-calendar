@@ -1,0 +1,504 @@
+/* =========================
+   基本設定
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7f6;
+    color: #28332f;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+    background: #16866a;
+    color: white;
+    padding: 17px 18px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* =========================
+   メイン画面
+========================= */
+
+main {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 16px 110px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+/* =========================
+   月移動
+========================= */
+
+.month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.month-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.month-header button {
+    border: none;
+    background: white;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+    color: #16866a;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+/* =========================
+   曜日
+========================= */
+
+.weekdays,
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.weekdays {
+    color: #84918a;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+.weekdays span:first-child {
+    color: #d46d6d;
+}
+
+.weekdays span:last-child {
+    color: #548bd1;
+}
+
+/* =========================
+   カレンダー本体
+========================= */
+
+.calendar {
+    background: white;
+    border-radius: 18px;
+    padding: 10px 5px;
+    box-shadow: 0 3px 12px #00000008;
+    gap: 3px 0;
+}
+
+/* 日付セル */
+
+.calendar-day {
+    min-width: 0;
+    min-height: 68px;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 2px 5px;
+    position: relative;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+
+/* 空白セル */
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+/* 日付の数字 */
+
+.day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* 今日 */
+
+.calendar-day.today .day-number {
+    background: #16866a;
+    color: white;
+    font-weight: bold;
+}
+
+/* 選択中 */
+
+.calendar-day.selected {
+    background: #e2f3ed;
+}
+
+.calendar-day.selected .day-number {
+    color: #16866a;
+    font-weight: bold;
+}
+
+.calendar-day.today.selected .day-number {
+    background: #16866a;
+    color: white;
+}
+
+/* 日付ごとの予定マーク */
+
+.calendar-day .dot {
+    width: 6px;
+    height: 6px;
+    margin: 2px 1px 0;
+}
+
+/* =========================
+   カテゴリカラー
+========================= */
+
+.dot.work,
+.category-color.work {
+    background: #16866a;
+}
+
+.dot.private,
+.category-color.private {
+    background: #3985db;
+}
+
+.dot.school,
+.category-color.school {
+    background: #9364c9;
+}
+
+/* =========================
+   凡例
+========================= */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 17px 0 28px;
+    font-size: 11px;
+    color: #65716b;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend .dot {
+    width: 8px;
+    height: 8px;
+}
+
+/* =========================
+   選択日の予定
+========================= */
+
+.section-title {
+    border-bottom: 1px solid #e2e8e4;
+}
+
+.section-title h3 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.daily-preview {
+    padding: 12px 0;
+    font-size: 14px;
+    color: #77827c;
+    min-height: 55px;
+}
+
+/* 予定カード */
+
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border-radius: 10px;
+    padding: 13px;
+    margin: 9px 0;
+    font-size: 13px;
+    color: #34413a;
+    border-left: 4px solid #16866a;
+    box-shadow: 0 2px 6px #00000008;
+}
+
+.event-item.work {
+    background: white;
+    border-left-color: #16866a;
+}
+
+.event-item.private {
+    background: white;
+    border-left-color: #3985db;
+}
+
+.event-item.school {
+    background: white;
+    border-left-color: #9364c9;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.primary-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #16866a;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+    box-shadow: 0 3px 8px #16866a20;
+}
+
+.primary-button:active {
+    opacity: 0.8;
+}
+
+/* =========================
+   カード・入力欄
+========================= */
+
+.card,
+.summary-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+.card label {
+    display: block;
+    font-size: 13px;
+    margin: 14px 0 6px;
+    color: #64716a;
+}
+
+.card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* =========================
+   シフト一覧
+========================= */
+
+.summary-card {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.summary-card span,
+.summary-card strong {
+    display: block;
+}
+
+.summary-card span {
+    font-size: 12px;
+    color: #78837d;
+}
+
+.summary-card strong {
+    font-size: 22px;
+    color: #16866a;
+    margin-top: 8px;
+}
+
+.description {
+    color: #7b8780;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================
+   設定
+========================= */
+
+.category-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.category-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* =========================
+   日付詳細
+========================= */
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.day-header button {
+    border: none;
+    background: none;
+    color: #16866a;
+    font-size: 14px;
+}
+
+.day-header h2 {
+    font-size: 18px;
+}
+
+/* =========================
+   下部メニュー
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: white;
+    border-top: 1px solid #e7ece8;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+    z-index: 10;
+}
+
+.nav-button {
+    border: none;
+    background: transparent;
+    color: #89938d;
+    font-size: 11px;
+    flex: 1;
+    cursor: pointer;
+    padding: 9px 0;
+}
+
+.nav-button span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.nav-button.active {
+    color: #16866a;
+    font-weight: bold;
+}
+
+/* =========================
+   その他
+========================= */
+
+.empty-message {
+    text-align: center;
+    color: #89938d;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+.delete-button {
+    border: none;
+    background: #fceeee;
+    color: #c65c5c;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-left: auto;
+}
+
+/* =========================
+   スマートフォン調整
+========================= */
+
+@media (max-width: 400px) {
+    main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .calendar-day {
+        min-height: 58px;
+    }
+
+    .legend {
+        gap: 10px;
+    }
+}
+
+/* =========================
+   PC表示
+========================= */
+
+@media (min-width: 600px) {
+    main {
+        padding-top: 25px;
+    }
+}
+/* 土日の色分け */
+.calendar-day.sunday .day-number {
+    color: #e05252;
+}
+
+.calendar-day.saturday .day-number {
+    color: #3985d6;
+}
