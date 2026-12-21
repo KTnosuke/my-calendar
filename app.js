@@ -95,11 +95,22 @@ if (weekDay === 6) {
 
         cell.appendChild(number);
 
-        dayEvents.forEach(event => {
-            const dot = document.createElement("span");
-            dot.className = `dot ${event.category}`;
-            cell.appendChild(dot);
-        });
+        dayEvents.slice(0, 2).forEach(event => {
+    const item = document.createElement("div");
+    item.className = `calendar-event ${event.category}`;
+
+    item.textContent = `${event.start || ""}－${event.end || ""}`;
+
+    cell.appendChild(item);
+});
+
+if (dayEvents.length > 2) {
+    const more = document.createElement("div");
+    more.className = "calendar-more";
+    more.textContent = `+${dayEvents.length - 2}`;
+
+    cell.appendChild(more);
+}
 
         cell.addEventListener("click", () => {
             selectedDate = date;
@@ -136,7 +147,7 @@ function renderDailyPreview() {
         item.className = `event-item ${event.category}`;
 
         item.textContent =
-            `${event.start || ""} ${event.title} ${event.end || ""}`;
+    `${event.start || ""}－${event.end || ""}　${event.title}`;
 
         preview.appendChild(item);
     });
@@ -196,10 +207,7 @@ function showDayPage(date) {
         const item = document.createElement("div");
         item.className = `event-item ${event.category}`;
 
-        item.textContent =
-            event.start && event.end
-        ? `${event.start} ～ ${event.end} ${event.title}`
-        : event.title;
+        item.textContent = event.start || "";
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "削除";
