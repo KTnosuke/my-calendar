@@ -489,7 +489,6 @@ function normalizeOcrNumbers(text) {
 document.getElementById("readShiftImage").addEventListener("click", async () => {
     const files = document.getElementById("shiftImage").files;
     const status = document.getElementById("ocrStatus");
-    const result = document.getElementById("ocrResult");
     const button = document.getElementById("readShiftImage");
 
     if (files.length === 0) {
@@ -498,7 +497,6 @@ document.getElementById("readShiftImage").addEventListener("click", async () => 
     }
 
     button.disabled = true;
-    result.textContent = "";
 
     let worker;
 
@@ -518,23 +516,13 @@ document.getElementById("readShiftImage").addEventListener("click", async () => 
             }
         });
 
-        for (const file of files) {
-                            const columns = [
-                { name: "日付", left: 0.05, width: 0.23 },
-                { name: "シフト", left: 0.28, width: 0.24 },
-                { name: "備考", left: 0.52, width: 0.43 }
-            ];
-
-            result.textContent += `【${file.name}】\n`;
-            const fullResponse = await worker.recognize(file);
-            result.textContent += `\n■ 全画面OCR\n${normalizeOcrNumbers(fullResponse.data.text)}\n`;
+for (const file of files) {
+    const fullResponse = await worker.recognize(file);
 // 全画面OCRからシフト情報を仮解析
 const fullText = normalizeOcrNumbers(fullResponse.data.text);
 
 const datePattern = /(\d{1,2})\s*\/\s*(\d{1,2})/g;
 const dateMatches = [...fullText.matchAll(datePattern)];
-
-result.textContent += "\n■ 全画面OCRからのシフト解析\n";
 
 for (let i = 0; i < dateMatches.length; i++) {
     const match = dateMatches[i];
@@ -562,7 +550,6 @@ if (times.length >= 2) {
 } else if (/[-－]/.test(cleanSection)) {
     // シフトが「-」の場合は時間なし
 } else {
-    result.textContent += `${match[0]}：時刻不足\n`;
     continue;
 }
 
@@ -613,71 +600,13 @@ const position = cleanSection
         position: cleanPosition
     });
 
-    const timeText = start && end ? `${start}～${end}` : "時間なし";
-
-        result.textContent +=
-        `${month}/${day}　${timeText}　${cleanPosition}\n`;
 }
 
 renderShiftDrafts();
-
-const columnResults = {};
-            for (const column of columns) {
-                status.textContent =
-                    `${file.name}：${column.name}を読み取り中...`;
-
-                const canvas = await cropImage(
-                    file,
-                    column.left,
-                    column.width
-                );
-
-                let ocrCanvas = canvas;
-
-if (column.name === "日付") {
-    ocrCanvas = document.createElement("canvas");
-    ocrCanvas.width = canvas.width * 2;
-    ocrCanvas.height = canvas.height * 2;
-
-    const ctx = ocrCanvas.getContext("2d");
-    ctx.drawImage(
-        canvas,
-        0, 0,
-        ocrCanvas.width,
-        ocrCanvas.height
-    );
 }
 
 
-const response = await worker.recognize(ocrCanvas);
-                result.textContent += "\n■ 座標データ確認\n" +
-    JSON.stringify(response.data.words.slice(0, 5).map(word => ({
-        text: normalizeOcrNumbers(word.text),
-        bbox: word.bbox
-    })), null, 2) + "\n";
-                
-
-                const normalizedText = normalizeOcrNumbers(response.data.text);
-                columnResults[column.name] = response.data.lines.map(line =>
-    normalizeOcrNumbers(line.text)
-);
-                console.log("OCR生データ:", response.data.text, "変換後:", normalizedText);
-
-                result.textContent +=
-                    `\n■ ${column.name}\n${normalizedText}\n`;
-            }
-result.textContent += "\n■ 列ごとの読み取り結果\n";
-
-for (const column of columns) {
-    result.textContent +=
-        `\n【${column.name}】${columnResults[column.name].length}行\n` +
-        columnResults[column.name].join("\n") + "\n";
-}
-   
-            result.textContent += "\n--------------------\n\n";
-        }
-
-        status.textContent = "3項目の読み取りが完了しました！";
+        status.textContent = "読み取りが完了しました！";
 
     } catch (error) {
         console.error(error);
